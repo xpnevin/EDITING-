@@ -1,41 +1,14 @@
-# Built application files
-*.apk
-*.aar
-*.ap_
-*.aab
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
 
-# Files for the ART/Dalvik VM
-*.dex
-
-# Java class files
-*.class
-
-# Generated files
-bin/
-gen/
-out/
-release/
-
-# Gradle files
-.gradle/
-build/
-
-# Local configuration file (sdk path, etc.)
-local.properties
-
-# Android Studio / IDE
-*.iml
-.idea/
-
-# Keystore files
-*.jks
-*.keystore
-
-# Log files
-*.log
-
-# Native build files
-*.cxx/
-
-# Python / tooling caches
+# Python
 __pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Logs
+*.log

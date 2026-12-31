@@ -1,83 +1,48 @@
-# EDITING AI — Android
+# E.D.I.T.H. — Pure Cinema AI
 
-An AI chat assistant for Android, built with Kotlin + Jetpack Compose and
-powered by Google's **Gemini** API. Conversations are stored locally, and the
-app ships with a built-in **demo mode** so it runs completely offline without
-an API key.
+A **J.A.R.V.I.S.-style AI for Spidey's E.D.I.T.H.** — a fully self-contained,
+zero-dependency web AI. Dark cinematic holographic HUD, voice control, wake
+word, and a powerful offline intelligence engine. No build step, no API keys,
+runs entirely in the browser.
+
+> **E.D.I.T.H.** — *Extra-dimensional Intelligence & Tactical Heuristics*
 
 ## Features
 
-- 💬 Chat with a Gemini model (streaming-free generate/send, full conversation history)
-- 🧠 Multiple conversations, saved locally in Room — pick up where you left off
-- 🔒 API key stored encrypted with `EncryptedSharedPreferences` (AES-256)
-- 🎛️ Settings for API key, model name, and demo mode
-- 🌙 Day/Night theming with Material 3
-- 🤖 Demo mode: built-in offline responder, no key required
+- 🎬 **Pure cinema UI** — holographic hex-grid HUD, scanlines, boot sequence,
+  sweep animations, Spider-Man red/blue palette
+- 🎙️ **Voice control** — Web Speech API recognition + synthesis; wake word
+  **"E.D.I.T.H."** (Chrome / Edge recommended)
+- 🧠 **Powerful offline engine** — smart contextual responses, memory, safe
+  math evaluation (`2+2*5`, `sqrt(2)`, `2^10`), tactical scan simulation
+- 🎛️ **Commands** — `/scan`, `/status`, `/help`, `/mode cinema|standard`,
+  `/memory`, `/remember <fact>`, `/clear`
+- 💾 **Persistent** — name, mode, memory, and voice preference saved in
+  `localStorage`
+- 📦 **Highly compact** — three files, no frameworks, no dependencies
 
-## Getting started
-
-### 1. Open in Android Studio
-
-Open the repository root in **Android Studio** (Hedgehog or newer). It will
-sync the Gradle project and download dependencies automatically.
-
-### 2. Build and run
+## Run it
 
 ```bash
-# CLI (wrapper included)
-./gradlew assembleDebug
-./gradlew installDebug
+# Any static server, e.g.:
+python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-Or select **Run ▶** from Android Studio on a connected device/emulator.
+Then open `http://localhost:8000`. Or just open `index.html` directly.
 
-### 3. Configure the AI
+## Tips
 
-Open **Settings** (gear icon, top-right):
+- Type `/help` to see every command.
+- Say or type **"E.D.I.T.H."** with Voice enabled to wake the system.
+- Try **CINEMA** mode for theatrical, JARVIS-style delivery.
+- Store facts with `/remember my favorite color is blue`, then ask about them.
 
-1. **Demo mode** (default on): the app replies with an offline demo responder —
-   no setup needed.
-2. To get real AI replies: get a free API key from
-   [Google AI Studio](https://aistudio.google.com/app/apikey), paste it under
-   **Gemini API key**, and turn **Demo mode** off.
-3. **Model** defaults to `gemini-2.5-flash` — change it if you prefer another
-   Gemini model.
+## Files
 
-## Project structure
+| File | Purpose |
+|------|---------|
+| `index.html` | Interface markup, boot overlay, HUD layout |
+| `styles.css` | Cinematic theme: hex grid, scanlines, glow, animations |
+| `app.js` | Boot sequence, AI engine, voice, commands, persistence |
 
-```
-app/src/main/java/com/editing/ai/
-├── EditingAiApp.kt          # Application + dependency container
-├── AppContainer.kt          # Manual DI root
-├── data/
-│   ├── ChatMessage.kt       # Domain model
-│   ├── ChatRepository.kt    # Chat logic (Room + Gemini)
-│   ├── SettingsStore.kt     # Encrypted settings
-│   ├── db/                  # Room: entities, DAO, database
-│   └── gemini/GeminiClient.kt  # Gemini generateContent client
-└── ui/
-    ├── MainActivity.kt      # Activity + Compose entry
-    ├── theme/               # Material 3 theme
-    └── chat/                # ChatScreen, ChatViewModel, SettingsDialog
-```
-
-## Publishing notes
-
-- `applicationId` is `com.editing.ai`, version `1.0.0`.
-- For the Play Store, set `signingConfigs` for a release keystore in
-  `app/build.gradle.kts`, then build with `./gradlew assembleRelease`.
-- Bump `versionCode`/`versionName` for each release.
-
-## Tech stack
-
-| Area            | Choice                                  |
-|-----------------|-----------------------------------------|
-| Language        | Kotlin                                  |
-| UI              | Jetpack Compose + Material 3            |
-| Local storage   | Room + EncryptedSharedPreferences       |
-| Networking      | OkHttp + Gson                           |
-| AI backend      | Google Gemini `generateContent` API     |
-
-## License
-
-Provided as-is for the EDITING project.
+Made for the EDITING project.

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E.D.I.T.H. — Extra-dimensional Intelligence & Tactical Heuristics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23050812' stroke='%23ff1f3d' stroke-width='5'/><circle cx='50' cy='50' r='18' fill='none' stroke='%231fa2ff' stroke-width='5'/></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- CINEMATIC BOOT SEQUENCE -->
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-logo">E.D.I.T.H.</div>
+    <pre id="boot-log" class="boot-log"></pre>
+    <div class="boot-bar"><div id="boot-fill"></div></div>
+    <div id="boot-status" class="boot-status">INITIALIZING…</div>
+  </div>
+</div>
+
+<!-- MAIN INTERFACE -->
+<div id="app" class="app hidden">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="hex-logo">
+        <svg viewBox="0 0 100 100" class="hex-svg">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="var(--blue)" stroke-width="3" class="spin-slow"/>
+          <circle cx="50" cy="50" r="34" fill="none" stroke="var(--red)" stroke-width="2" class="spin-rev"/>
+          <circle cx="50" cy="50" r="14" fill="none" stroke="var(--blue)" stroke-width="4"/>
+          <circle cx="50" cy="50" r="5" fill="var(--red)"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>E.D.I.T.H.</h1>
+        <span class="brand-sub">EXTRA-DIMENSIONAL INTELLIGENCE &amp; TACTICAL HEURISTICS</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="chip" id="btn-cinema" title="Cinema mode">CINEMA</button>
+      <button class="chip" id="btn-voice" title="Voice / wake word">VOICE</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- CHAT PANEL -->
+    <section class="panel chat-panel">
+      <div id="messages" class="messages"></div>
+      <div class="composer">
+        <div class="voice-bars" id="voice-bars" title="Listening…"></div>
+        <input id="input" type="text" autocomplete="off" placeholder="Speak or type to E.D.I.T.H.  (try: /help)" />
+        <button id="btn-mic" class="icon-btn" title="Push to talk">🎙</button>
+        <button id="btn-send" class="send-btn" title="Send">➤</button>
+      </div>
+      <div class="quick-row">
+        <button class="quick" data-cmd="/scan">SCAN</button>
+        <button class="quick" data-cmd="/status">STATUS</button>
+        <button class="quick" data-cmd="/help">HELP</button>
+        <button class="quick" data-cmd="/clear">CLEAR</button>
+      </div>
+    </section>
+
+    <!-- STATUS PANEL -->
+    <aside class="panel status-panel">
+      <h2>SYSTEM STATUS</h2>
+      <div class="stat"><span>UPTIME</span><b id="stat-uptime">00:00:00</b></div>
+      <div class="stat"><span>CORE</span><b id="stat-core">ONLINE</b></div>
+      <div class="stat"><span>MODE</span><b id="stat-mode">STANDARD</b></div>
+      <div class="stat"><span>VOICE</span><b id="stat-voice">OFF</b></div>
+      <div class="stat"><span>MEMORY</span><b id="stat-memory">EMPTY</b></div>
+      <div class="hud-sweep"></div>
+      <div class="hud-footer">SPIDER-VERSE PROTOCOL · v1.0</div>
+    </aside>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
